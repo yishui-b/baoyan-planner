@@ -1,0 +1,4 @@
+interface:
+  display_name: "保研导航 · 选校与去向规划"
+  short_description: "从脱敏简历发现研究方向，核对接收条件与往届样本，生成选校组合和行动清单"
+  default_prompt: "使用 $baoyan-planner 分析我的脱敏简历，给出可核查的方向、候选院系、冲稳保依据和下一周行动清单。"
