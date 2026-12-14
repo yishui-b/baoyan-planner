@@ -6,155 +6,153 @@
 <meta name="description" content="用一份虚构简历，试试六级、排名和推免资格如何影响四个院系的初筛结果，再看本地 Qwen 面试问答回放。">
 <meta name="referrer" content="no-referrer">
 <title>保研导航 · 推免选校体验</title>
-
 <style>
-:root{--ink:#172e48;--muted:#586c81;--light:#738292;--rule:#dde4e9;--wash:#f2f5f6;--paper:#fcfcfa;--blue:#254e76;--song:"Songti SC","STSong","Noto Serif CJK SC","Source Han Serif SC","SimSun",serif}
+:root{--ink:#17191d;--text:#50545a;--rule:#e4e5e7;--light:#f4f4f4}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:20px}
-body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft Yahei","Noto Sans CJK SC",sans-serif;-webkit-font-smoothing:antialiased}
-button,input{font:inherit;color:inherit}
-button{background:transparent;padding:0;border:0;cursor:pointer}
+body{margin:0;color:var(--ink);background:#fff;font:15px/1.6 "Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p{margin:0}
 a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit}
+button{border:0;padding:0;background:none;cursor:pointer}
 button,a,summary,label{touch-action:manipulation}
-a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible+span{outline:3px solid #c56d36;outline-offset:4px}
-h1,h2,h3,p{margin:0}svg{display:block;flex:none}svg.icon{width:18px;height:18px;stroke:currentColor;stroke-width:1.65;fill:none;stroke-linecap:round;stroke-linejoin:round}
-.wrap{width:min(1160px,88%);margin-inline:auto}
-.row,.spread,.nav,.link,summary{display:flex;align-items:center;gap:9px}.spread,.nav{justify-content:space-between}
-header{background:var(--wash);position:relative;isolation:isolate}
-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
-.nav{height:78px;border-bottom:1px solid #122a451c;font-size:14px}
-.wordmark{font-family:var(--song);font-weight:800;letter-spacing:2px;font-size:23px;gap:11px}
-.wordmark svg{width:36px;height:36px}
-.navlinks{gap:32px;font-weight:500}
-.navlinks a:hover,.link:hover,summary:hover{color:#975030}
-.git{border:1px solid #18355555;border-radius:40px;padding:7px 17px;font-weight:600;font-family:Arial,sans-serif}
-.git:hover{background:#ffffff85}
-.hero{padding:clamp(44px,4.2vw,77px) 0 clamp(60px,5.2vw,92px)}
-.eyebrow{letter-spacing:2px;color:#415e78;font-size:12px;line-height:1.4;font-weight:600}
-.eyebrow:before{content:'';width:29px;height:2px;background:#bf7856;display:inline-block;vertical-align:middle;margin-right:12px}
-h1{font:600 clamp(48px,5.3vw,80px)/1.23 var(--song);letter-spacing:.09em;margin:17px 0;color:#132e4b}
-.lead{color:#37516b;font-size:clamp(15px,1.26vw,18px);line-height:1.8;letter-spacing:.03em}
-.herofoot{margin-top:24px;gap:15px;font-size:13px;color:#516579}
-.herofoot .link{font-weight:600;color:#1a3f5c;border-bottom:1px solid #46688470;padding-block:2px}
-.divider{height:13px;border-left:1px solid #acb9c3}
-article{display:grid;grid-template-columns:30% minmax(0,1fr);gap:4.2%;padding:48px 0 52px}
-form{padding-right:13.5%;border-right:1px solid var(--rule)}
-h2{font-size:23px;font-weight:650;letter-spacing:.035em;line-height:1.45}
-.muted,.sub,footer{color:var(--muted);font-size:14px}
-.sub{font-size:13px}
-.reset{font-size:13px;color:#576d82;gap:5px;padding:6px 0}
-.reset:hover{color:var(--ink)}
-.reset svg.icon{width:15px;height:15px;padding:0}
-.form-title{margin-bottom:6px}
-fieldset{border:0;margin:22px 0 0;padding:0;min-width:0}
-legend{padding:0;font-size:14px;font-weight:600;margin-bottom:9px}
-.seg{display:flex;gap:7px}
+:focus-visible,input:focus-visible+span{outline:3px solid #3464bc;outline-offset:3px}
+.wrap{width:min(1160px,86%);margin-inline:auto}
+.row,.spread,.link,summary{display:flex;align-items:center;gap:8px}
+.spread{justify-content:space-between}
+.icon{display:block;flex:none;width:17px;height:17px;stroke:currentColor;stroke-width:1.65;fill:none;stroke-linecap:round;stroke-linejoin:round}
+nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 4.1%;height:64px;background:white;font-size:14px;font-weight:550}
+.wordmark{display:flex;gap:10px;align-items:center;justify-self:start;font-size:19px;letter-spacing:.1em;font-weight:700}
+.wordmark svg{width:31px;height:24px}
+.navlinks{gap:10px}
+.navlinks a,.git{padding:6px 15px;border-radius:4px;transition:background .18s}
+.git{justify-self:end;margin-right:-15px;font-weight:600;gap:5px}
+.navlinks a:hover,.git:hover{background:#f2f2f2}
+.hero{position:relative;isolation:isolate;overflow:hidden;background:#e1e4e7;text-align:center;height:clamp(390px,34vw,720px);display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:clamp(33px,3.3vw,76px) 20px clamp(27px,2.9vw,60px)}
+.panorama{position:absolute;inset:0;z-index:-2;display:flex;align-items:flex-end;background:linear-gradient(#c7d9e5,#f3f6f3 50%,#92afb7 65%)}
+.panorama img{display:block;width:100%;height:100%}
+.hero:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(transparent 65%,#080e1626)}
+h1{font-size:clamp(42px,4.15vw,66px);font-weight:600;line-height:1.2;letter-spacing:-.035em;color:#15171a}
+.lead{font-size:clamp(15px,1.18vw,19px);font-weight:450;margin-top:11px;color:#383b40}
+.actions{display:flex;gap:16px;justify-content:center;width:min(512px,95%)}
+.cta{height:44px;display:flex;align-items:center;justify-content:center;border-radius:4px;font-size:14px;font-weight:600;background:#191b1f;color:white;transition:background .2s}
+.actions .cta{flex:1}
+.cta:hover{background:#35383e}.cta.secondary{background:#fafafa;color:#181a1d}.cta.secondary:hover{background:#e8e9ea}
+article{display:grid;grid-template-columns:30% minmax(0,1fr);column-gap:8%;padding:clamp(42px,5vw,76px) 0 72px}
+h2{font-size:clamp(22px,1.95vw,30px);line-height:1.32;font-weight:600;letter-spacing:-.025em}
+.muted,.sub,footer,details p,.note{color:var(--text);font-size:14px}
+.form-title{margin-bottom:11px}
+.reset{padding:5px 0;font-size:13px;gap:5px;color:var(--text)}
+.reset:hover,.rules summary:hover,.resume summary:hover{text-decoration:underline;text-underline-offset:4px}
+.icon.reset-icon{width:15px;height:15px}
+fieldset{padding:0;min-width:0;border:0;margin:23px 0 0}
+legend{font-size:14px;font-weight:550;padding:0;margin-bottom:8px}
+.seg{display:flex;background:#f1f2f3;padding:4px;border-radius:6px;gap:4px}
 .seg label{flex:1;cursor:pointer;position:relative}
-.seg span{display:block;text-align:center;border:1px solid #d5dce2;background:#fff;border-radius:7px;color:#44586d;line-height:40px;font-size:14px;transition:.18s ease}
-.seg input{position:absolute;opacity:0;width:1px;height:1px}
-.seg label:hover span{border-color:#7791a9}
-.seg input:checked+span{background:#1c3956;color:#fff;border-color:#1c3956;font-weight:600;box-shadow:0 3px 6px #0d305015}
-summary{cursor:pointer;list-style:none}
-summary::-webkit-details-marker{display:none}
-summary svg.chev{margin-left:auto;width:15px;height:15px;transition:transform .18s}
-details[open]>summary svg.chev{transform:rotate(180deg)}
-.resume{border-top:1px solid var(--rule);margin-top:25px;padding:16px 0 0;color:var(--muted);font-size:14px}
-.resume p,.rules p{font-size:14px;line-height:1.85;margin-top:12px;color:var(--muted)}
+.seg span{display:block;text-align:center;font-size:14px;color:#50535a;font-weight:500;line-height:38px;border-radius:4px;transition:background .18s}
+.seg input{position:absolute;width:1px;height:1px;opacity:0}
+.seg label:hover span{background:#ffffff96}
+.seg input:checked+span{background:white;font-weight:650;color:#101216;box-shadow:0 1px 4px #0002}
 .mobile{display:none}
-#count{font-size:14px;color:var(--muted);white-space:nowrap;display:flex;align-items:baseline;gap:6px}
-#count b{font:normal 30px Georgia,serif;color:var(--ink)}
-.note{margin:10px 0 22px;font-size:15px;color:#415872;min-height:26px}
-.note b{color:#9d502c;font-weight:600}
-.tablehead,.school summary{display:grid;grid-template-columns:1.02fr 1fr 1.42fr .84fr 17px;column-gap:14px;align-items:center}
-.tablehead{color:#718093;font-size:13px;border-block:1px solid var(--rule);padding:11px 9px}
+summary{list-style:none;cursor:pointer}
+summary::-webkit-details-marker{display:none}
+summary .chev{margin-left:auto;transition:transform .18s}
+details[open]>summary .chev{transform:rotate(180deg)}
+.resume,.rules{margin-top:22px;color:var(--text);font-size:13px}
+.resume summary,.rules summary{width:fit-content}
+.resume p,.rules p{margin-top:12px;line-height:1.8}
+#count{display:flex;align-items:baseline;gap:6px;font-size:14px;color:var(--text);font-variant-numeric:tabular-nums;white-space:nowrap}
+#count b{font-size:26px;line-height:1;font-weight:550;color:var(--ink)}
+.note{margin:11px 0 22px}.note b{color:var(--ink);font-weight:600}
+.tablehead,.school summary{display:grid;grid-template-columns:1fr 1.1fr 1.4fr .85fr 18px;gap:12px;align-items:center;padding:12px 0}
+.tablehead{color:#686b71;border-bottom:1px solid #c7c9cc;font-size:13px}
 .school{border-bottom:1px solid var(--rule)}
-.school summary{padding:19px 9px;transition:background .2s}
-.school summary:hover,.school[open] summary{background:#f2f5f7;color:inherit}
-.school h3{font-size:16px;letter-spacing:.02em;font-weight:600}
-.tag{font-size:14px;font-weight:600;color:#647382;display:flex;align-items:center;gap:8px}
-.tag:before{content:"";width:8px;height:8px;background:currentColor;border-radius:100%}
-.t0{color:#ae562a}.t1{color:#245f99}.t2{color:#20735e}.wait{color:#846022}
-.reason,.date{color:#4f6278;font-size:14px;font-variant-numeric:tabular-nums}
-.reason strong{font-weight:500;color:#243f5d}
-.date{font-size:13px}
-.school .chev{color:var(--light)}
-.explain{padding:15px 18px 18px;background:#f2f5f7;color:var(--muted);font-size:14px;border-top:1px dashed #d2dbe2}
-.explain p+p{margin-top:6px}
-.explain b{color:#294764;margin-right:12px;font-weight:600}
-.rules{font-size:13px;color:var(--muted);margin-top:19px}
-.rules summary{width:fit-content;gap:7px}
-.rules summary .icon{width:16px;height:16px}
-.rules a,footer a,.read{color:var(--blue);text-decoration:underline;text-underline-offset:4px;text-decoration-color:#aec0d1}
+.school summary{padding-block:20px;font-size:14px;transition:background .2s}
+.school summary:hover{background:#f8f8f8}
+.school h3{font-size:16px;font-weight:550}
+.tag{font-weight:500;color:#64676b}
+.t0,.t1,.t2{color:#1b1e22}
+.date,.reason{color:var(--text);font-size:14px;font-variant-numeric:tabular-nums}
+.reason strong{font-weight:500;color:var(--ink)}
+.school .chev{color:#55585e}
+.explain{padding:16px 18px;margin-bottom:14px;background:#f6f6f6;border-radius:4px}
+.explain p+p{margin-top:7px}
+.explain b{margin-right:12px;font-weight:600;color:#202226}
+.rules a,.read,footer a{text-decoration:underline;text-underline-offset:4px}
+#ai{background:#f5f5f5;padding:64px 0}
+.aiGrid{display:grid;grid-template-columns:30% minmax(0,1fr);column-gap:8%}
+.aiGrid .muted,.next .muted{margin-top:12px}
+.choices{gap:28px;border-bottom:1px solid #d9dade}
+.choices button{font-size:15px;font-weight:500;padding:4px 0 12px;margin-bottom:-1px;color:#606369;border-bottom:2px solid transparent}
+.choices button[aria-pressed=true]{border-color:#191b1e;color:#191b1e;font-weight:600}
+.chat{display:grid;grid-template-columns:60px 1fr;gap:20px 12px;margin-top:26px;font-size:16px;line-height:1.8}
+.chat strong{color:#52555b;font-size:14px;line-height:2}
+.next{padding-block:62px;gap:22px}.next .cta{width:206px;flex:none}
+footer{font-size:13px;gap:12px;border-top:1px solid var(--rule);padding:24px 0 36px}
 
-#ai{background:#eaf0f4;margin-top:12px;padding:54px 0}
-.aiGrid{display:grid;grid-template-columns:30% minmax(0,1fr);gap:4.2%}
-.aiGrid h2{font-family:var(--song);font-size:30px;margin:12px 0}
-.choices{gap:29px;border-bottom:1px solid #cbd7df}
-.choices button{padding:3px 0 12px;font-size:15px;color:#55697c;border-bottom:2px solid transparent;margin-bottom:-1px}
-.choices button[aria-pressed=true]{color:var(--ink);font-weight:650;border-color:#1c3956}
-.chat{display:grid;grid-template-columns:4em 1fr;gap:19px 12px;margin-top:28px;font-size:16px}
-.chat strong{color:#4c6579;font:600 14px/1.9 Arial,sans-serif}
-#answer{font-size:18px;font-family:var(--song);font-weight:600;line-height:1.85}
-.next{padding-block:44px}
-.next h2{margin-bottom:5px}
-.cta{background:#1c3956;color:white;justify-content:center;border-radius:7px;padding:12px 22px;font-weight:600;font-size:15px}
-.cta:hover{background:#2d5074;color:white}
-footer{border-top:1px solid var(--rule);padding:24px 0 34px;font-size:13px}
-@media(min-width:1700px){.wrap{width:min(1370px,83%)}}
-@media(max-width:1050px){
-.wrap{width:92%}form{padding-right:8%}article,.aiGrid{gap:3%;grid-template-columns:31% minmax(0,1fr)}
-.tablehead,.school summary{column-gap:6px;padding-inline:3px;grid-template-columns:1fr 1.05fr 1.3fr .82fr 15px}
-.hero{padding:40px 0 48px}.reason,.date,.tag{font-size:13px}.tag{gap:5px}.navlinks{gap:20px}
+@media(max-width:1000px){
+.wrap{width:91%}article,.aiGrid{grid-template-columns:31% minmax(0,1fr);column-gap:5%}
+.tablehead,.school summary{gap:6px;grid-template-columns:1fr 1.08fr 1.45fr .88fr 16px}
+.school summary,.date,.reason{font-size:13px}
+.navlinks{gap:0}.navlinks a{padding-inline:10px}
 }
-@media(max-width:850px){
-article,.aiGrid{grid-template-columns:100%;gap:32px}
-form{border:0;padding:0;display:grid;grid-template-columns:1fr 1fr 1fr;gap:15px}
-.form-title,form>.muted,.resume{grid-column:1/-1;margin:0}.resume{padding-top:12px}form>.muted{margin-top:-13px}
-fieldset{margin:0}.seg{gap:4px}.seg span{font-size:13px}
-.herofoot{margin-top:18px}article{padding:32px 0}
-.next{gap:20px}.next .cta{flex:none}
+@media(max-width:800px){
+article,.aiGrid{grid-template-columns:1fr;row-gap:40px}
+form{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+form>.muted,.form-title,.resume{grid-column:1/-1;margin:0}
+form>.muted{margin-top:-10px}fieldset{margin:0}
+.seg span{font-size:13px}.next .cta{width:170px}
 }
 @media(max-width:720px){
-.wrap{width:89%}.nav{height:62px}.wordmark{font-size:19px;gap:6px;letter-spacing:1px}.wordmark svg{width:29px;height:29px}.navlinks{font-size:13px;gap:16px}.git{padding:6px 12px;font-size:12px}.hide{display:none}
-.hero{padding:30px 0 104px}.eyebrow{font-size:11px}.hero h1{font-size:clamp(36px,9vw,48px);margin:12px 0 11px}
-.lead{font-size:clamp(12px,3.55vw,15px);line-height:1.75;letter-spacing:0}.herofoot{display:none}
-article{padding-top:24px;gap:28px}
-form{display:block}.form-title{margin-bottom:3px}form>.muted{margin:0}
-fieldset{margin-top:16px}legend{margin-bottom:6px}.seg{gap:8px}.seg span{line-height:39px;font-size:14px}.mobile{display:flex}
-.resume{margin:16px 0;border:0;padding:0}.cta{padding:12px 14px}
-h2{font-size:21px}.note{font-size:14px;margin:7px 0 14px}
-.tablehead{display:none}.school:first-child{border-top:1px solid var(--rule)}
-.school summary{grid-template-columns:1fr 1.1fr 18px;gap:4px 8px;padding:15px 2px}
+.wrap{width:88%}nav{display:flex;justify-content:space-between;padding:0 6%;height:58px;font-size:13px}
+.wordmark{font-size:17px;gap:7px}.wordmark svg{width:26px}.navlinks{margin-left:auto}.hide{display:none}.git{margin-right:0;padding-inline:9px 0}.git .icon{width:14px}
+.hero{height:clamp(350px,100vw,525px);padding:41px 0 24px}
+h1{font-size:clamp(33px,9.2vw,41px)}.lead{font-size:14px;margin-top:10px}
+.actions{width:88%;gap:10px}.actions .cta{height:43px}
+article{padding:34px 0 46px;row-gap:44px}
+form{display:block}.form-title{margin-bottom:6px}
+form>.muted{margin:0}.mobile{display:flex}
+fieldset{margin-top:18px}.seg span{line-height:37px;font-size:14px}
+.resume{margin:20px 0}.cta{width:100%}
+.tablehead{display:none}.note{margin:10px 0 17px;line-height:1.75}
+.school:first-child{border-top:1px solid var(--rule)}
+.school summary{grid-template-columns:1fr 1.2fr 18px;gap:5px 8px;padding:16px 0}
 .tag{justify-self:end;font-size:14px}.date{grid-area:2/1}.date:after{content:" 截止"}.reason{grid-area:2/2;text-align:right}.school .chev{grid-area:1/3/3/4}
-.explain{padding:14px 10px}.explain b{margin-right:5px}
-#ai{padding:32px 0}.aiGrid{gap:22px}.aiGrid h2{font-size:25px;margin:8px 0}.choices{gap:23px}.choices button{font-size:14px}
-.chat{grid-template-columns:1fr;gap:4px;font-size:15px;margin-top:17px}.chat strong:nth-of-type(2){margin-top:12px}#answer{font-size:17px}
-.next,footer{align-items:flex-start!important;flex-direction:column;gap:13px}.next{padding-block:28px}.next .cta{width:100%}
+.explain{padding:12px}.explain b{margin-right:8px}
+#ai{padding:40px 0}.aiGrid{gap:20px}
+.choices{gap:24px}.choices button{font-size:14px}
+.chat{grid-template-columns:1fr;gap:3px;font-size:15px;margin-top:17px}.chat strong:nth-of-type(2){margin-top:12px}
+.next,footer{align-items:flex-start!important;flex-direction:column}
+.next{padding-block:36px}.next .cta{width:100%}
 }
-@media(max-width:380px){.navlinks{gap:10px}.wordmark{font-size:17px}.git{padding:5px 10px}.hero h1{font-size:33px}.lead{max-width:87%}.reason,.date{font-size:12px}.hero{padding-bottom:90px}}
+@media(min-width:591px) and (max-width:955px){.hero{height:clamp(360px,51vw,450px);padding-block:29px 22px}}
+@media(min-width:2120px){.panorama img{object-fit:cover;object-position:50% 55%}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
 <body>
 <header id="top">
-<canvas id="view" aria-hidden="true"></canvas>
-<nav class="nav wrap" aria-label="主导航">
-<a class="row wordmark" href="#top"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m3 26 11-14 4 6 5-10 14 18-13-11-10 13-1-9-7 9Zm6 3 7-1 9-9 9 10-10-5-6 7Z" fill="currentColor"/><circle cx="11" cy="10" r="2.9" fill="#d48463"/></svg>保研导航</a>
-<div class="row navlinks"><a class="hide" href="#control">选校模拟</a><a href="#ai">AI 问答</a><a class="hide" href="https://github.com/yishui-b/baoyan-planner/blob/main/examples/report.md">示例报告</a><a class="row git" href="https://github.com/yishui-b/baoyan-planner">GitHub <svg class="icon up" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a></div>
+<nav aria-label="主导航">
+<a class="wordmark" href="#top"><svg viewBox="0 0 36 24" fill="currentColor" aria-hidden="true"><path d="M0 2 16 6v16L0 18V2Zm20 4 16-4v5l-16 4V6Zm0 8 16-4v8l-16 4v-8Z"/></svg>保研导航</a>
+<div class="row navlinks"><a class="hide" href="#control">选校模拟</a><a href="#ai">AI 问答</a><a class="hide" href="https://github.com/yishui-b/baoyan-planner/blob/main/examples/report.md">示例报告</a></div>
+<a class="row git" href="https://github.com/yishui-b/baoyan-planner">GitHub <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
 </nav>
-<div class="hero wrap">
-<p class="eyebrow">BAOYAN PLANNER</p>
-<h1>推免选校模拟</h1>
-<p class="lead">六级从 510 到 550，哪些院系能过线？<br>换一组条件，看懂每个选择的依据。</p>
-<div class="row herofoot"><a href="#control" class="link">开始模拟 <svg class="icon down" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-6-6 6 6 6-6"/></svg></a><i class="divider"></i>虚构案例，不预测录取概率</div>
+<div class="hero">
+<picture class="panorama">
+<source media="(max-width:590px)" srcset="campus-mobile.webp">
+<source media="(max-width:955px)" srcset="campus-tablet.webp">
+<img src="campus-lake.webp" fetchpriority="high" alt="校园合景插画：清华二校门、浙大启真湖黑天鹅、上海交大徐汇老校门与北大未名湖畔的博雅塔。">
+</picture>
+<div><h1>推免选校模拟</h1><p class="lead">调整成绩与排名，比较四所院校的接收条件。</p></div>
+<div class="actions"><a class="cta" href="#control">开始模拟</a><a class="cta secondary" href="https://github.com/yishui-b/baoyan-planner/blob/main/examples/report.md">查看示例报告</a></div>
 </div>
 </header>
 <main>
 <article class="wrap" aria-label="院系初筛体验">
 <form id="control">
-<div class="spread form-title"><h2>申请背景</h2><button class="row reset" type="reset"><svg class="icon reset" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 5v6h6"/></svg>重置</button></div>
-<p class="muted">计算机类本科　→　人工智能专硕</p>
-<p class="mobile sub">虚构案例，仅演示初筛规则</p>
+<div class="spread form-title"><h2>申请背景</h2><button class="row reset" type="reset"><svg class="icon reset-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 5v6h6"/></svg>重置</button></div>
+<p class="muted">计算机类本科 → 人工智能专硕 · 虚构案例</p>
+
 <fieldset><legend>六级成绩</legend><div class="seg"><label><input type="radio" name="score" value="425"><span>425</span></label><label><input type="radio" name="score" value="510" checked><span>510</span></label><label><input type="radio" name="score" value="550"><span>550</span></label></div></fieldset>
 <fieldset><legend>专业排名</legend><div class="seg"><label><input type="radio" name="rank" value="9" checked><span>前 9%</span></label><label><input type="radio" name="rank" value="15"><span>前 15%</span></label><label><input type="radio" name="rank" value="18"><span>前 18%</span></label></div></fieldset>
 <fieldset><legend>推免资格</legend><div class="seg"><label><input type="radio" name="rec" value="1" checked><span>已确认</span></label><label><input type="radio" name="rec" value="0"><span>待确认</span></label></div></fieldset>
@@ -176,8 +174,8 @@ h2{font-size:21px}.note{font-size:14px;margin:7px 0 14px}
 </article>
 <section id="ai">
 <div class="wrap aiGrid">
-<div><p class="eyebrow">QWEN 2.5 · 7B</p><h2>面试前，先问一问</h2>
-<p class="muted">本地模型实测回放，并非实时对话。<br>固定背景：专业前 9%，六级 510 分。</p></div>
+<div><h2>AI 问答回放</h2>
+<p class="muted">本地 Qwen 2.5 7B 实测，非实时对话。<br>固定背景：专业前 9%，六级 510 分。</p></div>
 <div>
 <div class="row choices" role="group" aria-label="问答主题"><button aria-pressed="true">院系门槛</button><button aria-pressed="false">项目取舍</button><button aria-pressed="false">面试追问</button></div>
 <div class="chat" aria-live="polite"><strong>学生</strong><p id="ask"></p><strong>Qwen</strong><p id="answer"></p></div>
@@ -187,7 +185,7 @@ h2{font-size:21px}.note{font-size:14px;margin:7px 0 14px}
 <section class="wrap next spread"><div><h2>用自己的简历做规划</h2><p class="muted">先删去姓名、学号、联系方式和未公开成果，再将模板复制到自己的 AI 客户端。</p></div>
 <a class="link cta" href="https://github.com/yishui-b/baoyan-planner#用-ai-规划">获取提问模板 <svg class="icon up" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a></section>
 </main>
-<footer class="wrap spread"><span>保研导航　/　案例仅供体验，无需上传简历，不保存你的选择。</span><a href="https://github.com/yishui-b/baoyan-planner/blob/main/examples/report.md">查看完整示例报告 ↗</a></footer>
+<footer class="wrap spread"><span>虚构案例，不预测个人录取概率。无需上传简历，不保存你的选择。</span><a href="https://github.com/yishui-b/baoyan-planner/blob/main/examples/report.md">查看完整示例报告 ↗</a></footer>
 <script>
 const chat=[
   [
@@ -542,7 +540,7 @@ function render(){
   if(+score<450)gaps.push('四校六级要求均高于 425 分');
   $('note').innerHTML=gaps.length?gaps.join('；')+'。展开院校查看全部条件。':
     +score===550?'四校均达到门槛，但新分组缺少可比样本，<b>暂不能判断录取把握</b>。':
-    '丁校六级要求 550 分，<b>还差 40 分</b>。'+(+rank===9?'试试切换到 550 分，看看定位如何变化。':'其他三校已过线，但原样本只覆盖专业前 10%。');
+    '丁校六级要求 550 分，<b>还差 40 分</b>。'+(+rank===9?'切换到 550 分可查看变化。':'其他三校已过线，但原样本只覆盖专业前 10%。');
   const open=[...$('schools').children].map(el=>el.open);
   $('schools').replaceChildren(...rows.map(([tier,why],i)=>{
     const el=document.createElement('details');
@@ -576,114 +574,6 @@ function replay(i){
 buttons.forEach((b,i)=>b.onclick=()=>replay(i));
 render();
 replay(0);
-
-// Seeded ridgelines and reflections. The same artwork adapts to the viewport.
-function landscape(){
-  const canvas=document.querySelector('#view');
-  const w=canvas.clientWidth,h=canvas.clientHeight;
-  if(!w||!h)return;
-  const ratio=Math.min(devicePixelRatio||1,2);
-  const W=canvas.width=Math.round(w*ratio),H=canvas.height=Math.round(h*ratio);
-  const ctx=canvas.getContext('2d',{alpha:false});
-  let seed=2027;
-  const rand=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
-  function grad(a,b,colors){
-    const g=ctx.createLinearGradient(0,a,0,b);
-    colors.forEach(([p,c])=>g.addColorStop(p,c));
-    return g;
-  }
-  function veil(a,b,colors){
-    ctx.fillStyle=grad(a,b,colors);ctx.fillRect(0,a,W,b-a);
-  }
-  const mobile=w<720, horizon=H*.8;
-  const scale=mobile?W*1.46:W, off=W-scale;
-  const x=p=>off+scale*p;
-  veil(0,H,[[0,'#cddde8'],[.34,'#e5ecf0'],[.67,'#f7eee0'],[.81,'#e7ebeb'],[1,'#bdced8']]);
-  const sunX=mobile?W*.835:x(.731),sunY=H*(mobile?.403:.308);
-  const rad=Math.min(W*.037,H*.09);
-  const glow=ctx.createRadialGradient(sunX,sunY,rad,sunX,sunY,rad*6);
-  glow.addColorStop(0,'#fff3d7ae');glow.addColorStop(1,'#fff5dc00');
-  ctx.fillStyle=glow;ctx.fillRect(0,0,W,H);
-  ctx.fillStyle=grad(sunY-rad,sunY+rad,[[0,'#f1a67d'],[1,'#ffd5a9']]);
-  ctx.beginPath();ctx.arc(sunX,sunY,rad,0,Math.PI*2);ctx.fill();
-  function ridge(points,colors,rough,trees=0){
-    let heights=new Float32Array(W);
-    function draw(a,b,c,d){
-      if(c-a<2){if(a>=0&&a<W)heights[a]=b;return}
-      const mid=(a+c)>>1;
-      const y=(b+d)/2+(rand()+rand()-1)*rough*H*Math.pow((c-a)/scale,.72);
-      if(mid>=0)draw(a,b,mid,y);
-      if(mid<W)draw(mid,y,c,d);
-    }
-    const lift=mobile?.39:0;
-    points.slice(1).forEach(([u,v],j)=>{
-      const [a,b]=points[j];
-      draw(Math.round(x(a)),(b+(1-b)*lift)*H,Math.round(x(u)),(v+(1-v)*lift)*H);
-    });
-    ctx.beginPath();ctx.moveTo(0,H);
-    for(let a=0;a<W;a++)ctx.lineTo(a,heights[a]);
-    ctx.lineTo(W,H);ctx.closePath();
-    ctx.fillStyle=grad(Math.min(...heights),H*.83,colors);
-    ctx.fill();
-    if(trees){
-      for(let a=0;a<W;a+=.5+rand()*ratio*1.6){
-        let b=heights[Math.floor(a)],size=(.1+rand()**3)*trees*H;
-        if(b>H)continue;
-        ctx.beginPath();ctx.moveTo(a,b-size);
-        ctx.lineTo(a-size*.23,b+size*.18);ctx.lineTo(a+size*.23,b+size*.18);ctx.fill();
-      }
-    }
-  }
-  ridge([[0,.69],[.3,.48],[.485,.57],[.589,.4],[.654,.515],[.72,.455],[.77,.49],[.915,.21],[1,.34]],[[0,'#adbfcf'],[.68,'#e2e8e9'],[1,'#f4ede4']],.55);
-  ridge([[0,.67],[.35,.56],[.49,.63],[.61,.54],[.69,.625],[.747,.56],[.803,.37],[.85,.29],[.89,.36],[.932,.245],[1,.14]],[[0,'#849fb7'],[.6,'#bacdd8'],[1,'#f6f3ed']],.6);
-  ridge([[0,.79],[.38,.69],[.495,.56],[.57,.68],[.628,.585],[.716,.728],[.776,.614],[.85,.47],[.91,.51],[1,.32]],[[0,'#6f90ab'],[.5,'#9bb6c8'],[1,'#eef0ee']],.51,.01);
-  ridge([[0,.72],[.29,.58],[.477,.76],[.562,.644],[.626,.735],[.723,.764],[.8,.684],[.914,.43],[.952,.468],[1,.408]],[[0,'#446786'],[.58,'#7696ad'],[1,'#d0dde2']],.43,.013);
-  ridge([[0,.89],[.39,.71],[.53,.84],[.63,.8],[.768,.773],[.851,.665],[.9,.649],[.965,.54],[1,.49]],[[0,'#294c68'],[.65,'#51748b'],[1,'#b1c4cf']],.31,.019);
-  veil(horizon,H,[[0,'#e7ecec'],[.48,'#c0d4df'],[1,'#a1b6c6']]);
-  for(let k=0;k<2300;k++){
-    const a=rand()*W,b=horizon+rand()*(H-horizon);
-    ctx.fillStyle=rand()>.5?'#ffffff41':'#638ba21c';ctx.fillRect(a,b,rand()*.034*W,ratio*.7);
-  }
-  ctx.fillStyle='#ffe6bb66';
-  for(let k=0;k<110;k++){
-    const t=rand(),dx=(rand()+rand()-1)*rad*(.7+t);
-    ctx.fillRect(sunX+dx,horizon+t*(H-horizon),rand()*rad*.34,ratio*.55);
-  }
-  // A distant sail supplies a focal point at the waterline.
-  ctx.save();
-  ctx.translate(mobile?W*.38:x(.661),H*.882);
-  const unit=H/460;
-  ctx.scale(unit,unit);
-  ctx.fillStyle='#34536b';
-  ctx.beginPath();ctx.moveTo(-15,-3);ctx.quadraticCurveTo(-3,-1,14,-4);ctx.lineTo(9,0);ctx.lineTo(-10,0);ctx.fill();
-  ctx.fillStyle='#577184';ctx.fillRect(1,-27,1,25);
-  ctx.fillStyle='#fef9ef';ctx.beginPath();ctx.moveTo(0,-26);ctx.lineTo(-10,-5);ctx.lineTo(0,-5);ctx.fill();
-  ctx.fillStyle='#bd8568';ctx.beginPath();ctx.moveTo(3,-21);ctx.lineTo(10,-6);ctx.lineTo(3,-5);ctx.fill();
-  ctx.fillStyle='#2e4f682e';ctx.fillRect(-17,2,32,1.5);ctx.fillRect(-7,5,23,1);ctx.restore();
-  ridge([[0,1.2],[.69,1.15],[.838,.862],[.9,.805],[.965,.665],[1,.65]],[[0,'#1f4059'],[1,'#34556b']],.26,.029);
-  const wash=ctx.createLinearGradient(0,0,W,0);
-  [[0,'#f2f5f6'],[.26,'#f1f5f6f9'],[.42,'#f1f5f6e0'],[.56,'#f1f5f681'],[.71,'#f1f5f600']].forEach(([p,c])=>wash.addColorStop(p,c));
-  if(mobile)ctx.fillStyle=grad(0,H*.79,[[0,'#f2f5f6'],[.38,'#f2f5f6dd'],[.64,'#f2f5f658'],[1,'#f2f5f600']]);
-  else ctx.fillStyle=wash;
-  ctx.fillRect(0,0,W,H);
-  // A small flock gives scale to the valley.
-  ctx.save();
-  ctx.translate(mobile?W*.72:x(.625),mobile?.54*H:.35*H);ctx.scale(ratio*(mobile?.54:1),ratio*(mobile?.54:1));
-  for(const [a,b,s] of [[0,0,.8],[25,-13,1.1],[51,-18,.73],[65,-8,.58],[7,18,.48]]){
-    ctx.save();ctx.translate(a,b);ctx.scale(s,s);ctx.rotate(-.22);
-    ctx.fillStyle='#36516c';ctx.beginPath();ctx.moveTo(-8,-3);ctx.quadraticCurveTo(-3,-3,0,0);ctx.quadraticCurveTo(3,-4,9,-4);ctx.quadraticCurveTo(3,-3,0,2);ctx.quadraticCurveTo(-3,-2,-8,-3);ctx.fill();ctx.restore();
-  }
-  ctx.restore();
-  const pixels=ctx.getImageData(0,0,W,H);
-  for(let j=0;j<pixels.data.length;j+=4){
-    const delta=(rand()+rand()-1)*7;
-    for(let c=0;c<3;c++)pixels.data[j+c]+=delta;
-  }
-  ctx.putImageData(pixels,0,0);
-}
-landscape();
-let timer;
-window.addEventListener('resize',()=>{clearTimeout(timer);timer=setTimeout(landscape,150)});
 </script>
 </body>
 </html>
