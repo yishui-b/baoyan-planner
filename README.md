@@ -5,7 +5,8 @@
 </p>
 
 <p align="center">
-  <a href="examples/report.md"><strong>查看完整报告</strong></a>　·　
+  <a href="https://yishui-b.github.io/baoyan-planner/"><strong>在线体验 · 免安装 ↗</strong></a>　·　
+  <a href="examples/report.md">查看完整报告</a>　·　
   <a href="#用-ai-规划">复制提问模板</a>　·　
   <a href="#本地初筛">运行离线示例</a>　·　
   <a href="skills/baoyan-planner/SKILL.md">阅读 Skill</a>
@@ -17,19 +18,32 @@
   <a href="LICENSE"><img alt="MIT 许可" src="https://img.shields.io/badge/License-MIT-087963"></a>
 </p>
 
-## 专业前 9%，六级 510，为什么有个院系连「冲」都没排上？
+## 六级从 510 到 550，就能多一所「保底校」吗？
+
+**[点开体验页，试着把六级改成 550 →](https://yishui-b.github.io/baoyan-planner/)** 还能切换专业排名和推免资格，比较 18 种虚构背景的初筛结果。手机可用，不用注册或上传简历。
+
+[![本地 Qwen 问答实测摘录：为什么不分档、面试主讲哪个项目、导师如何追问。点击进入互动体验。](demo.gif)](https://yishui-b.github.io/baoyan-planner/)
+
+动图是本地 Qwen 2.5 7B 多轮实测的问答摘录，按原文重新排版。[查看文字回放](https://yishui-b.github.io/baoyan-planner/#ai)。体验页不调用在线模型，切换选项只展示脚本预先计算的结果。
+
+### 专业前 9%，六级 510，为什么有个院系连「冲」都没排上？
 
 [这份虚构简历](examples/resume.txt)的目标是人工智能专硕。四个模拟院系中，丁校要求六级 550 分。**没过硬门槛，就不分档。** 其他三个院系用合成样本演示冲、稳、保，数字不是个人录取概率。
 
 [![虚构院系的申请组合：甲校挑战、乙校主申、丙校相对备选、丁校未达六级门槛，附七天准备计划](examples/options.png)](examples/report.md)
 
-### 同时做过图像分类和软件测试，面试该主讲哪个？
+把六级改成 550 后，四校都过了示例门槛，但原有样本对应的是六级 500–549 分组。缺少新组的可比数据时，只能列为「待定位」，不能直接判断录取把握。
+
+<details>
+<summary><strong>同时做过图像分类和软件测试，面试该主讲哪个？</strong></summary>
 
 先讲视觉项目。你能说清楚为什么按路段拆分数据、如何分析光照变化造成的误判。测试项目目前只写了任务，补上一个缺陷的复现和修复验证过程，才更容易让导师看出你的贡献。
 
 [![项目证据对照：主攻视觉模型评估，探索软件可靠性测试，并列出面试前要核对的问题](examples/direction.png)](examples/report.md)
 
 两张图截自 [AI 规划报告示例](examples/report.md)，学生、院系和样本均为虚构。**AI Skill** 负责组织分析和准备建议；**本地脚本** 只按输入做初筛，不会直接生成上述完整报告。
+
+</details>
 
 ## 用 AI 规划
 
