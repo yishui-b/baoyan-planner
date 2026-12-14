@@ -1,51 +1,88 @@
-# 保研导航 · Baoyan Planner
+![保研导航 · Baoyan Planner](examples/banner.svg)
 
-**从一份脱敏简历出发，找到值得投的院系，也指出哪些暂时不能下结论。**
+<p align="center">
+  <strong>从一份脱敏简历出发，选研究方向、核对院系接收条件，排出接下来七天的申请计划。</strong>
+</p>
 
-[看一份完整报告](examples/report.md) · [直接读 Skill](skills/baoyan-planner/SKILL.md) · [数据格式](skills/baoyan-planner/references/data.md) · [定位算法](skills/baoyan-planner/references/evidence.md) · [MIT](LICENSE)
+<p align="center">
+  <a href="examples/report.md"><strong>查看完整报告</strong></a>　·　
+  <a href="#用-ai-规划">复制提问模板</a>　·　
+  <a href="#本地初筛">运行离线示例</a>　·　
+  <a href="skills/baoyan-planner/SKILL.md">阅读 Skill</a>
+</p>
 
-> “我做过道路标志图像分类，也写过测试。应该主攻视觉还是软件工程？哪些学校适合？如果没有可比录取数据，别硬给我算概率。”
+<p align="center">
+  <a href="https://github.com/yishui-b/baoyan-planner/actions/workflows/test.yml"><img alt="离线测试" src="https://github.com/yishui-b/baoyan-planner/actions/workflows/test.yml/badge.svg?branch=main"></a>
+  <a href="#本地初筛"><img alt="Python 3.10+" src="https://img.shields.io/badge/Python-3.10%2B-23648A"></a>
+  <a href="LICENSE"><img alt="MIT 许可" src="https://img.shields.io/badge/License-MIT-087963"></a>
+</p>
 
-这个 Skill 会把问题拆成三件事：**项目能证明什么、院系实际接收什么、同背景申请有哪些可核实的结果**。它不会因为简历里“软件”出现次数更多，就盖过一个有个人贡献和误差分析的视觉项目。
+## 专业前 9%，六级 510，为什么有个院系连「冲」都没排上？
 
-| 你会拿到 | 判断依据 |
-|---|---|
-| 主方向、相邻方向和转向成本 | 简历原句、个人工作、可验证的项目产出 |
-| 院校 → 院系 → 专业 → 学位路径 | 当届接收细则、专业目录、时间与例外条款 |
-| 冲 / 稳 / 保，或明确的待核项 | 先核门槛，再看有分母的可比往届申请汇总 |
-| 准备路线 | 材料差异、导师检索词、面试追问、七天行动与复盘 |
+[这份虚构简历](examples/resume.txt)的目标是人工智能专硕。四个模拟院系中，丁校要求六级 550 分。**没过硬门槛，就不分档。** 其他三个院系用合成样本演示冲、稳、保，数字不是个人录取概率。
 
-## 使用方式 A · 给 AI 一份简历
+[![虚构院系的申请组合：甲校挑战、乙校主申、丙校相对备选、丁校未达六级门槛，附七天准备计划](examples/options.png)](examples/report.md)
 
-把 [skills/baoyan-planner](skills/baoyan-planner) 整个目录放到支持 SKILL.md 的客户端所用技能目录。也可以在 DeepSeek 等普通对话中粘贴 [SKILL.md](skills/baoyan-planner/SKILL.md) 正文和[核查规则](skills/baoyan-planner/references/evidence.md)，再输入：
+### 同时做过图像分类和软件测试，面试该主讲哪个？
+
+先讲视觉项目。你能说清楚为什么按路段拆分数据、如何分析光照变化造成的误判。测试项目目前只写了任务，补上一个缺陷的复现和修复验证过程，才更容易让导师看出你的贡献。
+
+[![项目证据对照：主攻视觉模型评估，探索软件可靠性测试，并列出面试前要核对的问题](examples/direction.png)](examples/report.md)
+
+两张图截自 [AI 规划报告示例](examples/report.md)，学生、院系和样本均为虚构。**AI Skill** 负责组织分析和准备建议；**本地脚本** 只按输入做初筛，不会直接生成上述完整报告。
+
+## 用 AI 规划
+
+**不写代码也能用。** 先删去简历中的姓名、学号、联系方式、证件号、导师姓名和未公开成果。选一种方式准备好对话：
+
+- **普通 AI 对话（如 DeepSeek）：** 把 [Skill 正文](skills/baoyan-planner/SKILL.md) 和 [核查规则](skills/baoyan-planner/references/evidence.md) 的内容复制到同一段对话，再发送下面的提问。
+- **支持 SKILL.md 的客户端：** [下载仓库](https://github.com/yishui-b/baoyan-planner/archive/refs/heads/main.zip) 并解压，将 [baoyan-planner 整个目录](skills/baoyan-planner) 放入客户端的技能目录，按客户端说明启用。
 
 ```text
-请按 baoyan-planner 帮我规划推免。目标是 2028 级，优先华东，接受学硕和专硕，不考虑直博。
-下面是脱敏简历：……
-请先指出哪些方向有项目证据，再查院系接收通知，把历史参考与当年可投分开。
-给出最值得我补的三项证据和本周行动。不要虚构样本或给个人录取承诺。
+请用 baoyan-planner 帮我做推免规划。
+目标入学年：[填写]；意向地区：[填写]；学硕 / 专硕 / 直博：[填写]。
+推免资格：[已确认 / 待确认]；脱敏简历：[粘贴专业、排名口径、外语、项目和个人贡献]。
+
+1. 用我的项目原句解释主方向和备选方向，各指出一个证据缺口。
+2. 列出值得核对的院系、专业和学位，附当届接收通知、截止时间和待核条件。
+3. 把往年参考与当届可申请项分开。缺少可比申请数据时不要硬排冲稳保。
+4. 从导师角度追问我的项目，并给出未来七天最值得完成的三件事。
 ```
 
-**普通聊天不会自动读取本地文件、联网或执行代码。** 没有联网能力时，请提供官方链接和正文；需要计算时在本地运行方式 B，再把去敏结果给 AI。模型的回答依赖实际可用的工具与证据，项目不捆绑大模型、密钥或全国录取库。
+没有联网工具时，请提供目标院系的官方链接和通知正文。普通聊天不会自动读取本地文件或运行脚本。本项目不附模型、密钥或全国录取库；发送给云端模型前请再次检查脱敏内容。
 
-## 使用方式 B · 纯本地初筛
+## 本地初筛
 
-下载并解压仓库，在根目录运行。只用 Python 3.10+ 标准库，不联网，不安装依赖：
+[下载 ZIP](https://github.com/yishui-b/baoyan-planner/archive/refs/heads/main.zip) 并解压，在仓库根目录运行。需要 Python 3.10+，只用标准库，不联网，也不需要 API 密钥。
 
 ```bash
 python3 skills/baoyan-planner/scripts/plan.py examples/resume.txt examples/demo.json --demo
 ```
 
-演示采用**虚构院校、固定日期、合成样本**。下面这些数不是任何真实院校的数据：
+你会看到方向关键词、四个虚构院系的分档或排除理由、预报名截止时间和下一步。演示使用[固定日期和合成样本](examples/demo.json)，不可用于真实择校。
 
-| 同组拟录取 / 有效申请 | 输出 | 为什么 |
+<details>
+<summary><strong>冲、稳、保怎么算？为什么有时不给结论？</strong></summary>
+
+先看当届接收细则、推免资格、申请窗口和个人意愿。学校推荐本校学生的办法不等于目标院系接收推免生的条件。只有上岸帖、往年通知或不完整样本时，先列待核事项。
+
+条件满足后，默认要求前三届中至少两届、合计至少 30 份同口径可比申请，用同组拟录取数和有效申请数计算 Wilson 95% 区间。
+
+| 模拟拟录取 / 有效申请 | 初筛结果 | 判断依据 |
 |---|---|---|
 | 12 / 100 | 冲 · 挑战 | 区间上界低于 35% |
-| 50 / 100 | 稳 · 主申 | 区间下界在 35% 到 65% 之间 |
-| 88 / 100 | 保 · 相对备选 | 区间下界至少 65%，仍有风险 |
-| 明确条件不符 | 暂不分档 | 历史数据不能覆盖硬条件 |
+| 50 / 100 | 稳 · 主申 | 下界至少 35% 且低于 65% |
+| 88 / 100 | 保 · 相对备选 | 下界至少 65%，仍有风险 |
+| 六级 510，要求 550 | 暂不分档 | 不用历史数据覆盖硬条件 |
 
-再运行一个真实的**历史通知**示例，查看 [北师大人工智能学院](https://ai.bnu.edu.cn/ggjxz/tzgg/df9187fe0a2b4ef4a98e9d0edf5d77b5.htm) 与 [陕西师大人工智能与计算机学院](https://ccs.snnu.edu.cn/info/1061/86851.htm) 的不同节点。只整理了 2027 级人工智能专硕部分信息，非在招名单；“计算机视觉”等是示例映射，不是官方研究方向承诺。
+区间跨过 35% 且下界不足 35% 时，保留待定位。阈值是演示策略，未经真实去向校准。[查看完整规则与限制](skills/baoyan-planner/references/evidence.md)
+
+</details>
+
+<details>
+<summary><strong>查看两所院校的历史通知示例，或换成自己的数据</strong></summary>
+
+对照 [北师大人工智能学院](https://ai.bnu.edu.cn/ggjxz/tzgg/df9187fe0a2b4ef4a98e9d0edf5d77b5.htm) 与 [陕西师大人工智能与计算机学院](https://ccs.snnu.edu.cn/info/1061/86851.htm) 的不同节点。只整理了 2027 级人工智能专硕部分信息，非在招名单；“计算机视觉”等是示例映射，不是官方研究方向承诺。
 
 ```bash
 python3 skills/baoyan-planner/scripts/plan.py examples/resume.txt examples/official-history.json
@@ -58,6 +95,8 @@ python3 skills/baoyan-planner/scripts/plan.py ../private/resume.txt ../private/o
 ```
 
 脚本只做关键词初筛和结构化检查；不会自动解析成绩、核验网页或决定个人资格。阈值是可复算的演示策略，并未用真实去向校准。只有上岸帖、过期通知或缺少可比样本时，保留待核，不预测最终去向。正式申请请以招生单位和研招网最新信息为准。
+
+</details>
 
 ## 贡献与隐私
 
