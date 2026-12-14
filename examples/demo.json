@@ -1,0 +1,159 @@
+{
+  "demo": true,
+  "as_of": "2026-09-03T09:00:00+08:00",
+  "profile": {
+    "year": 2027,
+    "rank": 9,
+    "cet6": 510,
+    "recommended": true,
+    "degrees": [
+      "专硕"
+    ],
+    "regions": [],
+    "group": "计算机类·前10%·六级500至549·同一预推免轮次"
+  },
+  "options": [
+    {
+      "kind": "接收推免",
+      "school": "虚构甲校",
+      "department": "信息学院",
+      "program": "人工智能",
+      "degree": "专硕",
+      "region": "演示区",
+      "year": 2027,
+      "topics": [
+        "计算机视觉"
+      ],
+      "source": "https://example.org/demo-0",
+      "checked": "2026-09-02T11:00:00+08:00",
+      "opens": "2026-09-01T09:00:00+08:00",
+      "due": "2026-09-11T12:00:00+08:00",
+      "event": "预报名截止",
+      "verified": true,
+      "other_checked": true,
+      "rank": 15,
+      "cet6": 450,
+      "notes": "虚构案例，非真实招生信息。",
+      "history": {
+        "group": "计算机类·前10%·六级500至549·同一预推免轮次",
+        "source": "虚构样本 虚构甲校",
+        "outcome": "拟录取",
+        "complete": true,
+        "counts": [
+          [
+            2025,
+            50,
+            6
+          ],
+          [
+            2026,
+            50,
+            6
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "接收推免",
+      "school": "虚构乙校",
+      "department": "信息学院",
+      "program": "人工智能",
+      "degree": "专硕",
+      "region": "演示区",
+      "year": 2027,
+      "topics": [
+        "计算机视觉"
+      ],
+      "source": "https://example.org/demo-1",
+      "checked": "2026-09-02T11:00:00+08:00",
+      "opens": "2026-09-01T09:00:00+08:00",
+      "due": "2026-09-12T12:00:00+08:00",
+      "event": "预报名截止",
+      "verified": true,
+      "other_checked": true,
+      "rank": 15,
+      "cet6": 450,
+      "notes": "虚构案例，非真实招生信息。",
+      "history": {
+        "group": "计算机类·前10%·六级500至549·同一预推免轮次",
+        "source": "虚构样本 虚构乙校",
+        "outcome": "拟录取",
+        "complete": true,
+        "counts": [
+          [
+            2025,
+            50,
+            25
+          ],
+          [
+            2026,
+            50,
+            25
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "接收推免",
+      "school": "虚构丙校",
+      "department": "信息学院",
+      "program": "人工智能",
+      "degree": "专硕",
+      "region": "演示区",
+      "year": 2027,
+      "topics": [
+        "计算机视觉"
+      ],
+      "source": "https://example.org/demo-2",
+      "checked": "2026-09-02T11:00:00+08:00",
+      "opens": "2026-09-01T09:00:00+08:00",
+      "due": "2026-09-13T12:00:00+08:00",
+      "event": "预报名截止",
+      "verified": true,
+      "other_checked": true,
+      "rank": 15,
+      "cet6": 450,
+      "notes": "虚构案例，非真实招生信息。",
+      "history": {
+        "group": "计算机类·前10%·六级500至549·同一预推免轮次",
+        "source": "虚构样本 虚构丙校",
+        "outcome": "拟录取",
+        "complete": true,
+        "counts": [
+          [
+            2025,
+            50,
+            44
+          ],
+          [
+            2026,
+            50,
+            44
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "接收推免",
+      "school": "虚构丁校",
+      "department": "信息学院",
+      "program": "人工智能",
+      "degree": "专硕",
+      "region": "演示区",
+      "year": 2027,
+      "topics": [
+        "计算机视觉"
+      ],
+      "source": "https://example.org/demo-3",
+      "checked": "2026-09-02T11:00:00+08:00",
+      "opens": "2026-09-01T09:00:00+08:00",
+      "due": "2026-09-14T12:00:00+08:00",
+      "event": "预报名截止",
+      "verified": true,
+      "other_checked": true,
+      "rank": 15,
+      "cet6": 550,
+      "notes": "虚构案例，非真实招生信息。"
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "demo": false,
+  "profile": {
+    "year": 2027,
+    "recommended": null,
+    "rank": null,
+    "cet6": null,
+    "degrees": [
+      "专硕"
+    ],
+    "regions": [],
+    "group": null
+  },
+  "options": [
+    {
+      "school": "北京师范大学",
+      "department": "人工智能学院",
+      "due": "2026-09-10T12:00:00+08:00",
+      "source": "https://ai.bnu.edu.cn/ggjxz/tzgg/df9187fe0a2b4ef4a98e9d0edf5d77b5.htm",
+      "event": "学院通知所列申请系统截止",
+      "notes": "2027 级通知列有人工智能专硕。需另查校级办法，不能套用本直博规则。",
+      "kind": "接收推免",
+      "year": 2027,
+      "degree": "专硕",
+      "program": "085410 人工智能",
+      "region": "北京",
+      "topics": [
+        "计算机视觉",
+        "自然语言处理",
+        "人工智能"
+      ],
+      "checked": "2026-12-14T00:00:00+08:00",
+      "opens": null,
+      "verified": false,
+      "other_checked": false
+    },
+    {
+      "school": "陕西师范大学",
+      "department": "人工智能与计算机学院",
+      "due": "2026-09-20T12:00:00+08:00",
+      "source": "https://ccs.snnu.edu.cn/info/1061/86851.htm",
+      "event": "电子材料提交截止",
+      "notes": "人工智能专业对本科专业有限制；材料截止不同于正式系统开放时间，科研优先考虑不等于硬性要求。",
+      "kind": "接收推免",
+      "year": 2027,
+      "degree": "专硕",
+      "program": "085410 人工智能",
+      "region": "陕西",
+      "topics": [
+        "计算机视觉",
+        "自然语言处理",
+        "人工智能"
+      ],
+      "checked": "2026-12-14T00:00:00+08:00",
+      "opens": null,
+      "verified": false,
+      "other_checked": false
+    }
+  ]
+}
