@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 234" width="1200" height="234" role="img" aria-labelledby="title desc">
+  <title id="title">保研导航 · Baoyan Planner</title>
+  <desc id="desc">一本打开的书，书页中飞出一架沿虚线航行的纸飞机。</desc>
+  <defs>
+    <linearGradient id="sky" x2="1" y2=".2">
+      <stop stop-color="#0b2037"/><stop offset="1" stop-color="#104e55"/>
+    </linearGradient>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="12" r="1.2" fill="#9be9d3" opacity=".2"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="234" rx="22" fill="url(#sky)"/>
+  <path fill="url(#dots)" d="M650 0h528q22 0 22 22v190q0 22-22 22H650Z"/>
+  <g fill="none" stroke="#62c1b0" opacity=".25">
+    <circle cx="1020" cy="117" r="102"/><circle cx="1020" cy="117" r="146"/>
+    <circle cx="1020" cy="117" r="195"/><path d="M782 117h396M1020 0v234"/>
+  </g>
+  <g font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+    <text x="57" y="119" fill="#f7fbff" font-size="79" font-weight="800" letter-spacing="5">保研导航</text>
+    <text x="60" y="179" font-size="30" letter-spacing="5" font-weight="bold" fill="#94f1cd" font-family="Arial, sans-serif">BAOYAN PLANNER</text>
+  </g>
+  <g transform="translate(510 76)" stroke-linejoin="round">
+    <path d="M0 11Q30 6 56 26Q82 6 112 11V83Q80 77 56 95Q32 77 0 83Z" fill="#2db39c"/>
+    <path d="M6 0Q36 0 56 19V83Q32 65 6 67Z" fill="#ecfff8"/>
+    <path d="M106 0Q76 0 56 19V83Q80 65 106 67Z" fill="#8eebce"/>
+  </g>
+  <path d="M568 133C616 32 809 36 787 108C771 163 685 148 708 102C741 36 819 235 957 124" fill="none" stroke="#9aefd5" stroke-width="4" stroke-dasharray="6 12" stroke-linecap="round"/>
+  <g stroke-linejoin="round">
+    <path d="M912 92 1112 37 1002 181 983 119Z" fill="#f2fff9"/>
+    <path d="M983 119 1112 37 963 111 951 161Z" fill="#4ec4b1"/>
+    <path d="M951 161 989 140 983 119Z" fill="#97ebce"/>
+    <path d="M983 119 1112 37 1002 181Z" fill="#beffce"/>
+  </g>
+  <path d="m868 39 4 11 11 4-11 4-4 11-4-11-11-4 11-4Z M1102 151l5 14 14 5-14 5-5 14-5-14-14-5 14-5Z" fill="#fae49a"/>
+</svg>
