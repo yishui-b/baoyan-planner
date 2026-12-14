@@ -1,0 +1,22 @@
+# Keep personal inputs and generated reports outside version control.
+/private/
+/local/
+/reports/
+.env*
+*.key
+*.pem
+*.sqlite*
+*.db
+*.pdf
+*.doc*
+*.xlsx
+*.csv
+*.txt
+!examples/resume.txt
+*.json
+!examples/demo.json
+!examples/official-history.json
+__pycache__/
+*.py[cod]
+.venv/
+.DS_Store
