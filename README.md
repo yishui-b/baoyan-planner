@@ -10,7 +10,7 @@
 
 <p align="center">
   <a href="https://yishui-b.github.io/baoyan-planner/"><strong>在线体验 ↗</strong></a>　·　
-  <a href="#用-ai-规划"><strong>用我的简历</strong></a>　·　
+  <a href="https://yishui-b.github.io/baoyan-planner/#start"><strong>用我的经历</strong></a>　·　
   <a href="examples/report.md">看示例报告</a>　·　
   <a href="skills/baoyan-planner/SKILL.md">阅读 Skill</a>
 </p>
@@ -24,7 +24,7 @@
 - **练面试**：如果把同一段视频的相邻帧分到训练集和测试集，结果会有什么变化？
 - **排计划**：这周先核对截止时间，再整理一页误判对照，最后练一次项目答辩。
 
-**[在手机上试试 →](https://yishui-b.github.io/baoyan-planner/)** 免安装、免注册。网页只演示虚构案例，不上传简历，不预测录取结果。
+**[在手机上试试 →](https://yishui-b.github.io/baoyan-planner/)** 免安装、免注册。网页可以复制提问，选校模拟只用虚构案例；不上传简历，不预测录取结果。
 
 ## 六级从 510 到 550，就能多一所「保底校」吗？
 
@@ -53,23 +53,27 @@
 
 ## 用 AI 规划
 
-**不写代码也能用。** 先删去简历中的姓名、学号、联系方式、证件号、导师姓名和未公开成果。选一种方式准备好对话：
+**第一次用？[选一个问题，复制到自己的 AI 对话 →](https://yishui-b.github.io/baoyan-planner/#start)**
 
-- **普通 AI 对话（如 DeepSeek）：** 把 [Skill 正文](skills/baoyan-planner/SKILL.md) 和 [核查规则](skills/baoyan-planner/references/evidence.md) 的内容复制到同一段对话，再发送下面的提问。
-- **支持 SKILL.md 的客户端：** [下载仓库](https://github.com/yishui-b/baoyan-planner/archive/refs/heads/main.zip) 并解压，将 [baoyan-planner 整个目录](skills/baoyan-planner) 放入客户端的技能目录，按客户端说明启用。
+1. 选「先走第一步」「找方向」「改简历」「核对院系」「练面试」「七天计划」或「完整规划」，点 **复制提问**。复制失败可展开下方文字手动复制。
+2. 粘贴到你常用的 AI（如 DeepSeek）并发送，等它问第一句。**没简历也能开始**：例如“我是中文系大二，帮老师整理过访谈，还没写过论文。”
+3. 再按需要说“只改第二个项目”“一次问一题，等我答完再点评”或“我六级出分了，哪些判断要重做？”。
+
+网页只提供简版提问和虚构演示，不会替你把材料发给 AI。**发送前请删掉姓名、学号、联系方式、证件号、导师姓名和未公开成果**，不要上传访谈原文或其他人的信息。网页打不开时，可直接复制：
 
 ```text
-请用 baoyan-planner 帮我做推免规划。
-目标入学年：[填写]；意向地区：[填写]；学硕 / 专硕 / 直博：[填写]。
-推免资格：[已确认 / 待确认]；脱敏简历：[粘贴专业、排名口径、外语、项目和个人贡献]。
-
-1. 用我的项目原句解释主方向和备选方向，各指出一个证据缺口。
-2. 列出值得核对的院系、专业和学位，附当届接收通知、截止时间和待核条件。
-3. 把往年参考与当届可申请项分开。缺少可比申请数据时不要硬排冲稳保。
-4. 从导师角度追问我的项目，并给出未来七天最值得完成的三件事。
+你是我的保研规划助手。先问我最近做过什么，一句话即可，不需要完整简历。
+根据我亲手做过的事，给我一个可尝试的方向、依据和今天能完成的第一步。
+每次只追问一个关键问题。不编造数据、学校、个人贡献或录取把握。
+如果我问院系条件，区分本校推荐和目标院系接收。没读到当届原文就标待核。
 ```
 
-没有联网工具时，请提供目标院系的官方链接和通知正文。普通聊天不会自动读取本地文件或运行脚本。本项目不附模型、密钥或全国录取库；发送给云端模型前请再次检查脱敏内容。
+### 想使用完整规则？
+
+- **支持 Skill 的客户端**：[下载仓库](https://github.com/yishui-b/baoyan-planner/archive/refs/heads/main.zip)，解压后将 [skills/baoyan-planner](skills/baoyan-planner) 整个文件夹按客户端说明安装。试着发：“用 $baoyan-planner 模拟面试，我在课程项目里负责问卷去重。”
+- **普通聊天**：网页提问可以直接用，不等于安装了完整 Skill。要深入做选校分析，请同时提供 [Skill 正文](skills/baoyan-planner/SKILL.md) 和 [核查规则](skills/baoyan-planner/references/evidence.md)，没有联网工具时附当届目标院系接收通知正文和出处。普通对话不会自动读取仓库或运行脚本。
+
+没有完整可比申请数据时，只列条件差距和准备顺序，不按学校名气硬排冲稳保。本项目不附模型、密钥或全国录取库。
 
 ## 本地初筛
 
@@ -82,7 +86,7 @@
 [下载 ZIP](https://github.com/yishui-b/baoyan-planner/archive/refs/heads/main.zip) 并解压，在仓库根目录运行。需要 Python 3.10+，只用标准库，不联网，也不需要 API 密钥。
 
 ```bash
-python3 skills/baoyan-planner/scripts/plan.py examples/resume.txt examples/demo.json --demo
+python3 skills/baoyan-planner/scripts/plan.py --demo
 ```
 
 你会看到方向关键词、四个虚构院系的分档或排除理由、预报名截止时间和下一步。演示使用[固定日期和合成样本](examples/demo.json)，不可用于真实择校。
