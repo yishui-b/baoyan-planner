@@ -7,7 +7,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "skills/baoyan-planner/scripts"))
-from plan import parse_time, plan, render
+from plan import parse_time, plan, priorities, render
 
 
 class PlannerTests(unittest.TestCase):
@@ -65,6 +65,80 @@ class PlannerTests(unittest.TestCase):
         self.data["profile"]["rank"] = "9%"
         with self.assertRaisesRegex(ValueError, "rank"):
             self.report()
+
+    def test_negation_and_other_people_do_not_prove_experience(self):
+        for sentence in ("我没有做过图像分类，只做过软件测试", "尚未接触图像分类和目标检测",
+                         "图像分类由同学负责", "对图像分类感兴趣", "我计划做图像分类",
+                         "图像分类是师姐做的", "目标检测由队友独立完成",
+                         "目标检测我还没有做过", "我只做软件测试，队友负责图像分类"):
+            with self.subTest(sentence=sentence):
+                report = plan(sentence, self.data, self.now, demo=True)
+                self.assertNotIn("计算机视觉", report["hits"])
+                self.assertFalse(report["rows"])
+        report = plan("没有做过图像分类，只做过软件测试", self.data, self.now, demo=True)
+        self.assertEqual(report["hits"], {"软件工程": ["软件测试"]})
+
+    def test_real_work_survives_negation_in_another_clause(self):
+        for sentence in ("以前没做过图像分类，后来我做了图像分类", "做过图像分类但没有提升准确率",
+                         "图像分类没有显著提升", "未做目标检测，不过负责图像分类",
+                         "没有论文，完成图像分类"):
+            with self.subTest(sentence=sentence):
+                report = plan(sentence, self.data, self.now, demo=True)
+                self.assertEqual(report["hits"]["计算机视觉"], ["图像分类"])
+                self.assertEqual(len(report["rows"]), 4)
+
+    def test_interdisciplinary_clues_do_not_create_unrelated_options(self):
+        for text, field in [("整理十几份访谈记录，做主题编码", "社会调查"),
+                            ("用语料库做话语分析", "语言研究"), ("文本细读与叙事分析", "文学研究"),
+                            ("口述史与档案整理", "历史研究"), ("独立进行新闻采写", "新闻传播"),
+                            ("分析裁判文书", "法学研究")]:
+            with self.subTest(field=field):
+                report = plan(text, self.data, self.now, demo=True)
+                self.assertIn(field, report["hits"])
+                self.assertEqual(report["rows"], [])
+
+    def test_rank_preserves_fraction_on_both_sides(self):
+        self.row["rank"] = 9.5
+        for rank, action in [(0.5, "准备"), (9.5, "准备"), (9.51, "排除"), (100, "排除")]:
+            self.data["profile"]["rank"] = rank
+            row = next(r for r in self.report()["rows"] if r["school"] == self.row["school"])
+            self.assertEqual(row["action"], action)
+        self.data["profile"]["rank"] = 10.01
+        self.assertEqual(self.report()["rows"][0]["tier"], "待定位")
+
+    def test_invalid_rank_for_profile_or_threshold(self):
+        for obj in (self.data["profile"], self.row):
+            original = obj["rank"]
+            for bad in (True, 0, -1, 100.01, "9.5", float("nan"), float("inf")):
+                obj["rank"] = bad
+                with self.assertRaises(ValueError):
+                    self.report()
+            obj["rank"] = original
+
+    def test_urgent_unverified_does_not_hide_ready_application(self):
+        self.row.update(other_checked=False, due="2026-09-03T10:00:00+08:00")
+        report = self.report()
+        todo = priorities(report["rows"])
+        self.assertEqual([r["school"] for r in todo], ["虚构甲校", "虚构乙校"])
+        self.assertEqual(todo[0]["tier"], "暂不分档")
+        self.assertEqual(todo[0]["action"], "待核或待开放")
+        actions = render(report).split("## 下一步")[1]
+        self.assertLess(actions.index("虚构甲校"), actions.index("虚构乙校"))
+        self.assertNotIn("虚构丁校", actions)
+
+    def test_deadline_ties_and_unknown_dates(self):
+        self.data["options"][1]["due"] = self.row["due"]
+        self.data["options"][2]["due"] = None
+        report = self.report()
+        self.assertEqual({r["school"] for r in priorities(report["rows"])}, {"虚构甲校", "虚构乙校"})
+        self.assertIn("虚构丙校", render(report).split("## 下一步")[1])
+
+    def test_ineligible_and_expired_not_in_priorities(self):
+        for update in ({"rank": 8.9}, {"year": 2025}, {"due": self.now.isoformat()}):
+            with self.subTest(update=update):
+                self.data["options"][0] = {**self.row, **update}
+                todo = priorities(self.report()["rows"])
+                self.assertEqual([r["school"] for r in todo], ["虚构乙校"])
 
     def test_direction_unknown(self):
         self.assertEqual(plan("陶器修复", self.data, self.now, demo=True)["rows"], [])
