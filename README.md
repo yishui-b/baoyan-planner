@@ -1,43 +1,49 @@
-![保研导航 · Baoyan Planner](examples/banner.svg)
+<p align="center">
+  <a href="https://yishui-b.github.io/baoyan-planner/"><img src="baoyan.png" width="680" alt="保研导航 · yishui-b/baoyan-planner · 点击在线体验"></a>
+</p>
+
+<h1 align="center">一个帮你规划保研的 AI Skill</h1>
 
 <p align="center">
-  <strong>从一份脱敏简历出发，选研究方向、核对院系接收条件，排出接下来七天的申请计划。</strong>
+  <strong>从一份脱敏简历出发，选研究方向、核对院系门槛、练习导师追问。</strong>
 </p>
 
 <p align="center">
-  <a href="https://yishui-b.github.io/baoyan-planner/"><strong>在线体验 · 免安装 ↗</strong></a>　·　
-  <a href="examples/report.md">查看完整报告</a>　·　
-  <a href="#用-ai-规划">复制提问模板</a>　·　
-  <a href="#本地初筛">运行离线示例</a>　·　
+  <a href="https://yishui-b.github.io/baoyan-planner/"><strong>在线体验 ↗</strong></a>　·　
+  <a href="#用-ai-规划"><strong>用我的简历</strong></a>　·　
+  <a href="examples/report.md">看示例报告</a>　·　
   <a href="skills/baoyan-planner/SKILL.md">阅读 Skill</a>
 </p>
 
-<p align="center">
-  <a href="https://github.com/yishui-b/baoyan-planner/actions/workflows/test.yml"><img alt="离线测试" src="https://github.com/yishui-b/baoyan-planner/actions/workflows/test.yml/badge.svg?branch=main"></a>
-  <a href="#本地初筛"><img alt="Python 3.10+" src="https://img.shields.io/badge/Python-3.10%2B-23648A"></a>
-  <a href="LICENSE"><img alt="MIT 许可" src="https://img.shields.io/badge/License-MIT-087963"></a>
-</p>
+## 同一份简历，能帮我解决什么？
+
+[模拟简历](examples/resume.txt) · 计算机类，专业前 9%，六级 510，做过图像分类和软件测试。
+
+- **选方向**：建议先讲图像分类。你能解释为什么按路段拆分数据，还有误判报告作证。
+- **筛院系**：4 个模拟院系中，3 个通过初筛。丁校要求六级 550，暂不列入冲稳保。
+- **练面试**：如果把同一段视频的相邻帧分到训练集和测试集，结果会有什么变化？
+- **排计划**：这周先核对截止时间，再整理一页误判对照，最后练一次项目答辩。
+
+**[在手机上试试 →](https://yishui-b.github.io/baoyan-planner/)** 免安装、免注册。网页只演示虚构案例，不上传简历，不预测录取结果。
 
 ## 六级从 510 到 550，就能多一所「保底校」吗？
 
-**[点开体验页，试着把六级改成 550 →](https://yishui-b.github.io/baoyan-planner/)** 还能切换专业排名和推免资格，比较 18 种虚构背景的初筛结果。手机可用，不用注册或上传简历。
-
-[![本地 Qwen 问答实测摘录：为什么不分档、面试主讲哪个项目、导师如何追问。点击进入互动体验。](demo.gif)](https://yishui-b.github.io/baoyan-planner/)
-
-动图是本地 Qwen 2.5 7B 多轮实测的问答摘录，按原文重新排版。[查看文字回放](https://yishui-b.github.io/baoyan-planner/#ai)。体验页不调用在线模型，切换选项只展示脚本预先计算的结果。
-
-### 专业前 9%，六级 510，为什么有个院系连「冲」都没排上？
-
-[这份虚构简历](examples/resume.txt)的目标是人工智能专硕。四个模拟院系中，丁校要求六级 550 分。**没过硬门槛，就不分档。** 其他三个院系用合成样本演示冲、稳、保，数字不是个人录取概率。
+把六级改成 **550 分**，四个院系都过了示例门槛，却全部变成了「待定位」。这是因为样本只覆盖六级 500–549 分，换到新的分数段，没有可比数据，不能照搬原来的分档。
 
 [![虚构院系的申请组合：甲校挑战、乙校主申、丙校相对备选、丁校未达六级门槛，附七天准备计划](examples/options.png)](examples/report.md)
 
-把六级改成 550 后，四校都过了示例门槛，但原有样本对应的是六级 500–549 分组。缺少新组的可比数据时，只能列为「待定位」，不能直接判断录取把握。
+[切换专业排名、六级和推免资格](https://yishui-b.github.io/baoyan-planner/)，比较 18 种虚构背景的初筛结果。示例使用合成样本；正式申请请核对目标院系当届接收通知。
+
+## 面试只有三分钟，先讲哪个项目？
+
+这份简历里，视觉项目有具体的判断和产出。软件测试只写了任务，如果确实发现过缺陷，可以再补上复现和修复验证过程。
+
+[![本地 Qwen 问答实测摘录：为什么不分档、面试主讲哪个项目、导师如何追问。点击进入问答回放。](demo.gif)](https://yishui-b.github.io/baoyan-planner/#ai)
+
+动图是本地 Qwen 2.5 7B 多轮实测的问答摘录，按原文重新排版。[查看文字回放](https://yishui-b.github.io/baoyan-planner/#ai)。体验页不调用在线模型，切换选项只展示脚本预先计算的结果。
 
 <details>
-<summary><strong>同时做过图像分类和软件测试，面试该主讲哪个？</strong></summary>
-
-先讲视觉项目。你能说清楚为什么按路段拆分数据、如何分析光照变化造成的误判。测试项目目前只写了任务，补上一个缺陷的复现和修复验证过程，才更容易让导师看出你的贡献。
+<summary><strong>展开查看两段项目经历的对照分析</strong></summary>
 
 [![项目证据对照：主攻视觉模型评估，探索软件可靠性测试，并列出面试前要核对的问题](examples/direction.png)](examples/report.md)
 
@@ -66,6 +72,12 @@
 没有联网工具时，请提供目标院系的官方链接和通知正文。普通聊天不会自动读取本地文件或运行脚本。本项目不附模型、密钥或全国录取库；发送给云端模型前请再次检查脱敏内容。
 
 ## 本地初筛
+
+<p align="center">
+  <a href="https://github.com/yishui-b/baoyan-planner/actions/workflows/test.yml"><img alt="离线测试" src="https://github.com/yishui-b/baoyan-planner/actions/workflows/test.yml/badge.svg?branch=main"></a>
+  <a href="#本地初筛"><img alt="Python 3.10+" src="https://img.shields.io/badge/Python-3.10%2B-23648A"></a>
+  <a href="LICENSE"><img alt="MIT 许可" src="https://img.shields.io/badge/License-MIT-087963"></a>
+</p>
 
 [下载 ZIP](https://github.com/yishui-b/baoyan-planner/archive/refs/heads/main.zip) 并解压，在仓库根目录运行。需要 Python 3.10+，只用标准库，不联网，也不需要 API 密钥。
 
