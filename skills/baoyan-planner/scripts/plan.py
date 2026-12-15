@@ -2,6 +2,7 @@
 import argparse
 import json
 import math
+import re
 import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -23,7 +24,12 @@ TOPICS = {
     "智能制造": ["机器人工程", "运动控制", "机械设计", "智能制造"],
     "能源材料": ["锂电池", "储能材料", "电化学", "光伏材料"],
     "教育研究": ["课堂观察", "教学设计", "教育测量", "课程评价"],
-    "社会调查": ["深度访谈", "扎根理论", "问卷调查", "田野调查"],
+    "社会调查": ["深度访谈", "访谈记录", "访谈整理", "半结构化访谈", "主题编码", "扎根理论", "问卷调查", "问卷整理", "田野调查"],
+    "语言研究": ["语料标注", "语料库", "话语分析", "方言调查", "语言变异"],
+    "文学研究": ["文本细读", "叙事分析", "比较文学", "文学批评", "文献校勘"],
+    "历史研究": ["档案整理", "史料考证", "口述史", "地方志"],
+    "新闻传播": ["新闻采写", "传播效果", "媒介研究", "受众研究", "框架分析"],
+    "法学研究": ["案例检索", "判决书分析", "裁判文书", "法条解释", "比较法研究"],
     "经济与金融": ["资产定价", "双重差分", "计量经济", "公司金融"],
 }
 
@@ -37,6 +43,10 @@ def integer(x, low, high):
     return type(x) is int and low <= x <= high
 
 
+def percentile(x):
+    return type(x) in (int, float) and 0 < x <= 100
+
+
 def parse_time(s):
     if not s:
         return None
@@ -48,13 +58,38 @@ def parse_time(s):
     return t.astimezone(CN)
 
 
+# Scope exclusions to one clause. A later, affirmative mention can still match.
+CLAUSE = re.compile(
+    r"[，,；;。！？!?\n]|但是|不过|然而|后来|但(?!凡)|而是|只做了?"
+    r"|(?<!由)(?<!是)(?:我|本人)(?:实际|主要|亲自)?(?:参与了|做过|做了)"
+)
+NON_EXPERIENCE = re.compile(
+    r"(?:从未|并未|尚未|还未|未曾|没|不曾|未(?!来)|不负责|不涉及|不做|不懂|不会|不是我)"
+    r"|(?:打算|想做|想学|想尝试|希望|准备做|计划(?:学|做|从事|参与|研究|转向)|有意向|拟开展|感兴趣|想转|想研究)"
+    r"|(?:同学|队友|师兄|师姐|组长|他人)(?:主要|独立)?(?:负责|做了?|完成)"
+)
+AFTER_TERM = re.compile(
+    r"^(?:项目|方面|相关|这块|我|还|暂|都|是|由|\s)*(?:(?:没(?:有)?|尚未|从未|未)(?:接触|做|参与|学过|负责|经验|基础|涉猎|实践)|"
+    r"不负责|不是我|只想|仅为意向|感兴趣|有兴趣|由?(?:同学|队友|师兄|师姐|组长|他人)(?:独立|主要)?(?:负责|做|完成))"
+)
+
+
+def affirmed(clause, term):
+    start = clause.find(term)
+    if start < 0:
+        return False
+    before, after = clause[:start], clause[start + len(term):]
+    return not NON_EXPERIENCE.search(before) and not AFTER_TERM.match(after)
+
+
 def keywords(text, topics):
     require(isinstance(topics, dict), "topics 应为对象")
+    clauses = [c.strip() for c in CLAUSE.split(text.casefold()) if c.strip()]
     hits = {}
     for label, terms in topics.items():
         require(isinstance(terms, list) and all(isinstance(t, str) and len(t.strip()) >= 2 for t in terms),
                 "关键词须为至少两个字符的字符串")
-        found = sorted({term for term in terms if term.casefold() in text.casefold()})
+        found = sorted({term for term in terms if any(affirmed(c, term.casefold()) for c in clauses)})
         if found:
             hits[label] = found
     return hits
@@ -104,20 +139,25 @@ def assess(row, profile, hits, now, demo):
     if not overlap:
         return None
     gaps = []
+    excluded = False
     if row["year"] != profile["year"]:
         gaps.append("非目标届")
+        excluded = True
     if not due:
         gaps.append("期限待核")
     elif due <= now:
         gaps.append("该节点已截止")
+        excluded = True
     if not start and (not due or due > now):
         gaps.append("开放时间待核")
     elif start and start > now:
         gaps.append("尚未开放")
     if profile.get("degrees") and row["degree"] not in profile["degrees"]:
         gaps.append("学位不符")
+        excluded = True
     if profile.get("regions") and row["region"] not in profile["regions"]:
         gaps.append("地区不符")
+        excluded = True
     if row.get("verified") is not True:
         gaps.append("接收细则仅部分核对")
     if profile.get("recommended") is not True:
@@ -128,25 +168,25 @@ def assess(row, profile, hits, now, demo):
         minimum = row.get(field)
         if minimum is not None:
             value = profile.get(field)
-            limit = 100 if field == "rank" else 710
-            require(integer(minimum, 1, limit), "门槛值非法")
+            require(percentile(minimum) if field == "rank" else integer(minimum, 1, 710), "门槛值非法")
             if value is None:
                 gaps.append(label + "待补")
-            else:
-                require(integer(value, 1, limit), "成绩或排名非法")
-                if value * better < minimum * better:
-                    gaps.append(f"{label}未达已录入门槛（本人 {value}，门槛 {minimum}）")
+            elif value * better < minimum * better:
+                gaps.append(f"{label}未达已录入门槛（本人 {value}，门槛 {minimum}）")
+                excluded = True
     if gaps:
         tier, why = "暂不分档", "；".join(gaps)
     else:
         group = profile.get("group")
         # Changing a number in demo.json must not silently reuse its old cohort.
         if demo and group == DEMO_GROUP and not (
-            integer(profile.get("rank"), 1, 10) and integer(profile.get("cet6"), 500, 549)
+            percentile(profile.get("rank")) and profile["rank"] <= 10
+            and integer(profile.get("cet6"), 500, 549)
         ):
             group = None
         tier, why = position(row.get("history"), profile["year"], group)
     return {"school": row["school"], "department": row["department"], "program": row["program"],
+            "action": "排除" if excluded else "待核或待开放" if gaps else "准备",
             "degree": row["degree"], "year": row["year"], "topics": overlap, "tier": tier,
             "why": why, "event": row["event"], "due": due.isoformat() if due else None,
             "source": row["source"], "checked": checked.date().isoformat(), "notes": row["notes"]}
@@ -160,8 +200,8 @@ def plan(resume, data, now, *, demo=False):
     require(isinstance(profile, dict), "profile 应为个人条件对象")
     require(isinstance(data["options"], list), "options 应为院系列表")
     require(isinstance(data.get("topics", {}), dict), "topics 应为方向词表")
-    require(profile.get("rank") is None or integer(profile["rank"], 1, 100),
-            "rank 填专业前百分之几（前 9% 填 9），口径不明填 null")
+    require(profile.get("rank") is None or percentile(profile["rank"]),
+            "rank 填大于 0 且不超过 100 的数（专业前 9.5% 填 9.5），口径不明填 null")
     require(profile.get("cet6") is None or integer(profile["cet6"], 1, 710),
             "cet6 填六级分数（1–710），没有成绩填 null")
     require(profile.get("recommended") is None or type(profile["recommended"]) is bool,
@@ -185,14 +225,26 @@ def plan(resume, data, now, *, demo=False):
             raise InputError(f"第 {i} 条院系记录格式不对，请检查时间、网址和往年样本") from None
         if result:
             rows.append(result)
-    rows.sort(key=lambda r: (r["tier"] == "暂不分档", r["due"] or "9999", -len(r["topics"])))
+    rows.sort(key=lambda r: (r["action"] == "排除", r["due"] or "9999", -len(r["topics"])))
     return {"demo": demo, "as_of": now.astimezone(CN).isoformat(), "hits": hits, "rows": rows}
+
+
+def priorities(rows):
+    # Keep the earliest actionable deadline (including ties) and the earliest
+    # ready application when an unresolved item needs attention first.
+    future = [r for r in rows if r["action"] != "排除" and r["due"]]
+    if not future:
+        return []
+    earliest = min(r["due"] for r in future)
+    ready = min((r["due"] for r in future if r["action"] == "准备"), default=None)
+    return [r for r in future if r["due"] == earliest or
+            (r["action"] == "准备" and r["due"] == ready)]
 
 
 def render(report):
     out = ["# " + ("【虚构演示，禁止用于择校】" if report["demo"] else "") + "保研规划初筛",
            "", "核对时间：" + report["as_of"], "",
-           "关键词只用于发现方向。分档描述同组历史情况，不是个人录取概率；“保”不保证录取。",
+           "关键词仅作方向线索，请核对原句和个人分工。分档描述同组历史情况，不是个人录取概率；“保”不保证录取。",
            "", "## 简历方向线索", ""]
     rows = report["rows"]
     passed = [r for r in rows if r["tier"] != "暂不分档"]
@@ -213,17 +265,22 @@ def render(report):
                 "", f"{r['year']} 级 · {r['degree']} · {r['program']} ｜ {'、'.join(r['topics'])}",
                 "", r["why"], "", r["event"] + "：" + (r["due"] or "待核"),
                 "", r["notes"], "", f"依据（{r['checked']} 核对）：{r['source']}", ""]
-    if passed:
-        first = min(passed, key=lambda r: r["due"])
-        today = (f"已通过初筛的记录中，最早是 {first['school']} · {first['department']} 的"
-                 f"{first['event']}（{first['due']}）。先核对所需材料和提交入口。")
-    elif rows:
-        today = "先逐项查看暂不分档的原因。已截止的节点只作复盘；缺信息不等于未达标。"
-    else:
-        today = "检查项目用词和院系方向是否一致；没有对应词条时，把亲自做的一件事交给 AI 分析。"
-    out += ["## 下一步", "", "- 今天：" + today,
-            "- 本周：挑一个相关项目，准备方法取舍、个人贡献、验证证据各一条。",
-            "- 复盘：取得新通知、成绩或真实结果后重新运行，比较分档原因。"]
+    out += ["## 下一步", ""]
+    for r in priorities(rows):
+        task = "准备材料并核对提交入口" if r["action"] == "准备" else "先查原通知：" + r["why"]
+        when = parse_time(r["due"]).strftime("%Y-%m-%d %H:%M")
+        out.append(f"- {when}（北京时间）{r['school']} · {r['department']} · {r['program']} "
+                   f"{r['event']}：{task}。")
+    for r in rows:
+        if not r["due"] and r["action"] != "排除":
+            out.append(f"- 今天查明 {r['school']} · {r['department']} 的{r['event']}时间，不能假定尚未截止。")
+    if not rows:
+        out.append("- 检查项目用词和院系方向是否一致；没有对应词条时，把亲自做的一件事交给 AI 分析。")
+    elif all(r["action"] == "排除" for r in rows):
+        out.append("- 本轮没有可推进的匹配项。核对排除原因，过期节点只作复盘。")
+    out += [
+        "- 本周：挑一个相关项目，准备方法取舍、个人贡献、验证证据各一条。",
+        "- 复盘：取得新通知、成绩或真实结果后重新运行，比较分档原因。"]
     return "\n".join(out)
 
 
