@@ -1,5 +1,7 @@
 import json
 import sys
+import subprocess
+from itertools import product
 import unittest
 from pathlib import Path
 
@@ -22,6 +24,47 @@ class PlannerTests(unittest.TestCase):
         self.assertEqual([r["tier"] for r in self.report()["rows"]],
                          ["冲·挑战", "稳·主申", "保·相对备选", "暂不分档"])
         self.assertNotIn("私有标记XYZ", render(self.report()))
+
+    def test_all_web_previews_match_cli(self):
+        page = (ROOT / "docs/index.html").read_text(encoding="utf8")
+        cases, _ = json.JSONDecoder().raw_decode(page.split("const cases=", 1)[1].lstrip())
+        self.assertEqual(len(cases), 18)
+        for rank, score, rec in product((9, 15, 18), (425, 510, 550), (1, 0)):
+            key = f"{rank}-{score}-{rec}"
+            with self.subTest(key=key):
+                self.data["profile"].update(rank=rank, cet6=score, recommended=bool(rec))
+                rows = self.report()["rows"]
+                self.assertEqual([[r["tier"], r["why"]] for r in rows], cases[key])
+
+    def test_demo_cohort_limits(self):
+        for rank, score, valid in [(10, 500, True), (10, 549, True), (11, 510, False),
+                                   (9, 499, False), (9, 550, False)]:
+            with self.subTest(rank=rank, score=score):
+                self.data["profile"].update(rank=rank, cet6=score)
+                self.assertEqual(self.report()["rows"][0]["tier"], "冲·挑战" if valid else "待定位")
+
+    def test_cli_first_run_and_errors(self):
+        cmd = [sys.executable, str(ROOT / "skills/baoyan-planner/scripts/plan.py")]
+        sample = subprocess.run(cmd + ["--demo", "--json"], capture_output=True, encoding="utf8")
+        self.assertEqual(sample.returncode, 0, sample.stderr)
+        self.assertEqual(len(json.loads(sample.stdout)["rows"]), 4)
+        for args, hint in [([], "--demo"), (["examples/resume.txt", "examples/demo.json"], "--demo"),
+                           (["private-name.pdf", "examples/demo.json"], ".txt"),
+                           (["examples/resume.txt", "examples/resume.txt"], "JSON")]:
+            with self.subTest(args=args):
+                result = subprocess.run(cmd + args, cwd=ROOT, capture_output=True, encoding="utf8")
+                self.assertEqual(result.returncode, 2)
+                self.assertIn(hint, result.stderr)
+                self.assertNotIn("private-name", result.stderr)
+                self.assertNotIn("Traceback", result.stderr)
+
+    def test_bad_profile_or_row_has_actionable_error(self):
+        self.row["checked"] = "oops"
+        with self.assertRaisesRegex(ValueError, "第 1 条院系记录"):
+            self.report()
+        self.data["profile"]["rank"] = "9%"
+        with self.assertRaisesRegex(ValueError, "rank"):
+            self.report()
 
     def test_direction_unknown(self):
         self.assertEqual(plan("陶器修复", self.data, self.now, demo=True)["rows"], [])
